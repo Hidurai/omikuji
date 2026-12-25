@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="姓名の画数から五格の運勢を確認できる姓名判断。">
+<title>熊捫簡単姓名判断</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f8f5fb;color:#332541;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",Meiryo,sans-serif}
+main{max-width:720px;margin:0 auto;padding:30px 18px 42px}
+h1{margin:0 0 6px;text-align:center;color:#65447e;letter-spacing:.07em;font-size:clamp(25px,5.8vw,40px)}
+header p{text-align:center;color:#886324;margin:0 0 25px;font-size:15px}
+section{background:#fff;border:1px solid #dfd3e7;border-radius:16px;padding:20px;margin:16px 0}
+label{display:block;font-weight:600;font-size:16px}
+input,select,button{font:inherit;padding:12px;border:1px solid #c9b9d5;border-radius:8px;width:100%;color:inherit;background:white;min-height:48px}
+input:focus,select:focus,button:focus-visible{outline:2px solid #9c78b7;outline-offset:2px}
+button{background:#65447e;color:white;cursor:pointer;border:0;font-weight:700;margin-top:14px}
+button.secondary{background:#f2eaf7;color:#65447e;border:1px solid #c9b9d5}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:14px}
+.chars{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0}
+.char{width:68px;text-align:center;font-weight:normal}
+.char b{font-size:26px;display:block;margin:0 0 3px}
+.char input{text-align:center;padding:8px 3px;font-size:20px}
+.char input.missing{border:2px solid #a35d20;background:#fff8e8}
+.instructions{font-size:13px;color:#655c6e;margin:5px 0}
+.error{color:#9a382e;font-weight:600}
+h2{font-size:20px;margin:0 0 8px;color:#65447e}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{padding:10px 5px;border-bottom:1px solid #eee;text-align:left}
+th{font-size:13px;color:#6b6075}
+td strong{font-size:20px}
+td .detail{display:block;font-size:12px;color:#746b7c}
+.gold{color:#886324;font-weight:700}
+.disclaimer{font-size:12px;color:#71677b;margin:16px 4px}
+.result-summary{padding:10px 12px;border-radius:8px;background:#f2eaf7;color:#65447e;font-weight:700}
+@media(max-width:450px){main{padding:22px 12px 32px}section{padding:15px}td,th{padding:10px 3px}.char{width:63px}}
+</style>
+</head>
+<body><div style="max-width:850px;margin:12px auto;padding:0 16px;text-align:left"><a href="index.html" style="color:#65447e;font-size:14px;text-decoration:underline">‹ 熊捫気功 総合メニューへ戻る</a></div><main>
+<header><h1>熊捫簡単姓名判断</h1><p>五格から読み解く名前の運勢</p></header>
+<noscript><section class="error">画数の自動表示にはJavaScriptが必要です。ファイルのプレビュー画面ではなく、Safariなどのブラウザでこのページを開いてください。</section></noscript>
+<section>
+<div class="grid"><label>姓<input id="s" value="山田" maxlength="8" autocomplete="off" autocapitalize="off"></label><label>名<input id="m" value="太郎" maxlength="8" autocomplete="off" autocapitalize="off"></label></div>
+<label>画数方式<select id="mode"><option value="new">新字体</option><option value="old">旧字体（登録済みの異体字のみ）</option></select></label>
+<button id="prepare" class="secondary" type="button">画数を確認する</button>
+<h2 style="margin-top:18px">一文字ずつの画数</h2>
+<div id="chars" class="chars"></div>
+<p id="message" class="instructions" aria-live="polite">未登録の漢字は画数を手入力してください。登録済みの画数も修正できます。</p>
+<button id="calc" type="button">占う</button>
+</section>
+<section id="out" aria-live="polite"><p>画数を確認して「占う」を押してください。</p></section>
+<p class="disclaimer">娯楽用の占いです。吉凶・画数の数え方は流派によって異なります。画数辞書・旧字体対応は一部のみです。入力した名前は外部送信・保存されません。</p>
+</main>
+<script>
+'use strict';
+const groups={1:'一',2:'二人八十力七九入',3:'三山川大口千小子上下久土士夕女弓丸万丈也',4:'中田太木井日月水火文元仁公友心手方正',5:'田本正生白石平由加弘史司央広古市北世末',6:'吉伊安光竹西寺成有守早江池米次行羽衣朱百名',7:'佐村花里秀良宏孝志克男利伸谷沢坂杉町初佑沙寿',8:'青松林和明直幸昌英佳知尚典武京岡東長金雨奈実宗治周歩卓茂',9:'美郎南前後春秋昭信俊洋紀亮勇香音星風柳保俊祐咲玲',10:'高島原真恵浩修哲剛健宮馬浜夏純紗華倫泰祥',11:'健清康隆章理彩梨菜望悠崇崎野堀菅敏啓淳麻雪',12:'鈴雄智博貴陽裕雅翔勝達道森富黒渡登晴絵結優',13:'鈴義愛誠豊福新瑞聖幹源園夢楓照裕',14:'徳樹静緑聡嘉寛彰綾綿',15:'横輝慶潤賢毅舞澄',16:'橋樹龍憲薫篤頼',17:'優翼謙',18:'藤織鎌',19:'麗',20:'耀',21:'鶴',23:'鷹'};const d={};for(const [n,cs] of Object.entries(groups))for(const c of cs)d[c]=+n;Object.assign(d,{田:5,正:5,健:11,鈴:13,優:17,樹:16,裕:12,郎:9,藤:18,沢:7,辺:5,斉:8,斎:11,斎:11,齋:17,齊:14,邊:19,邉:17,髙:11,崎:11,﨑:11,渡:12,邨:7,遠:13,近:7,後:9,斎:11,長:8,澤:16,國:11,国:8,學:16,学:8,桜:10,櫻:21,恵:10,惠:12,広:5,廣:15,実:8,實:14,気:6,氣:10,浜:10,濱:17,竜:10,龍:16,徳:14,德:15,斉:8,岡:8,宮:10,部:11,阿:8,川:3,石:5,井:4,野:11,口:3,林:8,小:3,原:10,増:14,塚:12,坂:7,内:4,外:5,山:3,大:3,太:4,子:3,一:1,二:2,三:3,四:5,五:4,六:4,七:2,八:2,九:2,十:2});const old={沢:16,辺:19,斉:14,斎:17,国:11,学:16,桜:21,恵:12,広:15,実:14,気:10,浜:17,竜:16,徳:15,豊:18,寿:14,万:15,体:23,宝:20,礼:18,栄:14,栄:14};
+// Corrections to obvious stroke-count errors in the supplied lookup list.
+Object.assign(d,{鷹:24,寛:13,伸:7,佑:7,士:3,久:3,仁:4,由:5,加:5,聡:14,斉:8,歩:8,亮:9,克:7,正:5,七:2,九:2});
+const good=[1,3,5,6,11,13,15,16,21,23,24,31,32,33,39,41,45,47,48,52,57,61,63,65,67,68,81],fair=[7,8,17,18,25,29,35,37,38,51,55,58,71,73,75],mixed=[26,27,30,36,40,42,49,50,53,56,59,72,77,78,80];const meanings={1:'独立・発展',3:'才能・創造',5:'調和・安定',8:'努力・忍耐',11:'成長・着実',13:'知性・表現',15:'人望・調和',16:'包容力・信頼',21:'自立・指導力',23:'行動力・発展',24:'繁栄・工夫',31:'堅実・統率',32:'機会・協力',33:'活力・挑戦',41:'誠実・発展'};function judge(n){if(n<1||n>81)return ['対象外','81画までの判定'];let k=good.includes(n)?'大吉':fair.includes(n)?'吉':mixed.includes(n)?'半吉':'凶';return [k,meanings[n]||({大吉:'発展・充実',吉:'着実な努力',半吉:'変化・工夫',凶:'慎重さ・調整'}[k])]}
+const $=function(id){return document.getElementById(id);};
+let a=[],b=[],lastKey=null;
+function names(){
+  return [Array.from($('s').value.trim().replace(/[\s　]/g,'')),Array.from($('m').value.trim().replace(/[\s　]/g,''))];
+}
+function key(){return JSON.stringify([names(),$('mode').value]);}
+function prep(force){
+  const k=key(); if(!force && k===lastKey) return false;
+  lastKey=k;
+  const n=names(); a=n[0];b=n[1];
+  const holder=$('chars');holder.innerHTML='';
+  let unknown=0;
+  a.concat(b).forEach(function(c){
+    const label=document.createElement('label');label.className='char';
+    const title=document.createElement('b');title.textContent=c;
+    const inp=document.createElement('input');inp.type='number';inp.setAttribute('inputmode','numeric');inp.min='1';inp.max='64';inp.step='1';
+    inp.setAttribute('aria-label',c+'の画数');
+    const v=$('mode').value==='old' && Object.prototype.hasOwnProperty.call(old,c)?old[c]:d[c];
+    if(v===undefined){unknown++;inp.className='missing';inp.placeholder='入力';} else inp.value=String(v);
+    inp.addEventListener('input',function(){inp.className=inp.value?'':'missing';$('out').textContent='画数を確認して「占う」を押してください。';});
+    label.appendChild(title);label.appendChild(inp);holder.appendChild(label);
+  });
+  $('message').textContent=unknown?('未登録の漢字が'+unknown+'文字あります。黄色の欄に画数を入力してください。'):'画数は修正できます。確認したら「占う」を押してください。';
+  $('out').textContent='画数を確認して「占う」を押してください。';
+  return true;
+}
+function calc(){
+  prep(false);
+  const fields=Array.from($('chars').querySelectorAll('input'));
+  const nums=fields.map(function(x){return Number(x.value);});
+  if(!a.length||!b.length||nums.length!==a.length+b.length||nums.some(function(x){return !Number.isInteger(x)||x<1||x>64;})){
+    $('out').innerHTML='<p class="error">姓・名とすべての画数を確認してください。</p>';
+    return;
+  }
+  const x=nums.slice(0,a.length),y=nums.slice(a.length);
+  function sum(z){return z.reduce(function(p,q){return p+q;},0);}
+  const t=sum(x)+(x.length===1?1:0),g=sum(y)+(y.length===1?1:0),p=x[x.length-1]+y[0];
+  const rows=[['天格',t,'家系'],['人格',p,'性格・才能'],['地格',g,'青年期'],['外格',t+g-p,'対人関係'],['総格',sum(nums),'総合運']];
+  $('out').innerHTML='<h2>鑑定結果</h2><table><thead><tr><th>五格</th><th>画数</th><th>吉凶</th><th>傾向</th></tr></thead><tbody>'+rows.map(function(r){const j=judge(r[1]);return '<tr><td>'+r[0]+'<span class="detail">'+r[2]+'</span></td><td><strong>'+r[1]+'</strong></td><td class="gold">'+j[0]+'</td><td>'+j[1]+'</td></tr>';}).join('')+'</tbody></table><p class="result-summary">総合運：'+judge(sum(nums)).join('・')+'</p>';
+}
+$('prepare').addEventListener('click',function(){prep(false);});
+$('calc').addEventListener('click',calc);
+['s','m','mode'].forEach(function(id){$(id).addEventListener('change',function(){prep(false);});$(id).addEventListener('compositionend',function(){prep(false);});});
+prep(true);calc();
+</script>
+</body></html>

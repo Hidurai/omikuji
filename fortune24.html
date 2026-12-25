@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>熊捫24時間運勢占い</title>
+<style>
+:root{--ink:#31263d;--muted:#6a6073;--plum:#513663;--plum-dark:#392449;--gold:#a17c35;--line:#e6dce7;--paper:#fffdfb;--bg:#f6f1f7}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#e9deef 0,transparent 570px),var(--bg);color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;font-size:16px;line-height:1.7}
+main{width:min(100% - 32px,680px);margin:0 auto;padding:34px 0 26px}
+header{text-align:center;margin:0 0 25px}
+.emblem{display:grid;place-items:center;width:72px;height:72px;margin:0 auto 16px;border:1px solid #bd9c65;border-radius:50%;box-shadow:0 0 0 5px #f5edf7;color:var(--gold);font:36px Georgia,serif;position:relative}
+.emblem:after{content:"✧";position:absolute;font-size:15px;right:12px;top:10px}
+.brand{font-size:13px;letter-spacing:.2em;color:var(--gold);font-weight:bold}
+h1{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:clamp(24px,5.8vw,35px);margin:5px 0 10px;line-height:1.4;letter-spacing:.045em}
+header p{margin:0;color:var(--muted);font-size:14px}
+.panel{padding:clamp(19px,5vw,30px);background:var(--paper);border:1px solid var(--line);border-radius:20px;box-shadow:0 7px 26px #5136630a;margin:16px 0}
+label{font-weight:bold;display:block;margin:0 0 7px;font-size:15px}
+input,select,button{font:inherit;color:inherit}
+input,select{width:100%;height:50px;border:1px solid #cfc3d4;background:#fff;border-radius:9px;padding:0 13px}
+input:focus,select:focus,button:focus-visible{outline:3px solid #bca5d0;outline-offset:2px}
+fieldset{padding:0;border:0;margin:20px 0 0;min-width:0}
+legend{padding:0;font-weight:bold;font-size:15px;margin-bottom:8px}
+.birth{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.note{font-size:12px;color:var(--muted);margin:6px 0 0}
+.primary{width:100%;min-height:54px;border:0;background:linear-gradient(120deg,var(--plum),var(--plum-dark));color:#fff;font-weight:bold;letter-spacing:.04em;border-radius:10px;cursor:pointer;margin:22px 0 8px;box-shadow:0 4px 12px #39244920}
+.primary:hover{background:#69477e}
+.privacy{text-align:center;font-size:12px;color:var(--muted);margin:0}
+.error{color:#9c3131;margin:8px 0;font-size:14px}
+[hidden]{display:none!important}
+.result{padding:0;overflow:hidden}
+.result-top{text-align:center;background:linear-gradient(145deg,#3c284e,#67477a);padding:27px 16px 24px;color:#fff}
+.result-top h2{font-size:17px;margin:0 0 9px;overflow-wrap:anywhere}
+.luck{font-family:"Yu Mincho",serif;font-size:44px;color:#f4da9b;line-height:1.2;margin:8px 0}
+.stars{letter-spacing:.12em;color:#f5dba1;font-size:22px}
+.period{font-size:13px;color:#f0e6f5;margin:12px 0 0}
+.remaining{font-size:12px;color:#f0e6f5;margin:3px 0 0}
+.result-body{padding:clamp(19px,5vw,28px)}
+h3{font-size:16px;margin:0 0 11px}
+.rating{display:grid;grid-template-columns:100px 1fr auto;gap:6px;align-items:center;border-bottom:1px solid #eee8ef;padding:11px 0}
+.rating .ratingstars{color:#90672b;letter-spacing:.09em;white-space:nowrap;font-size:19px}
+.rating .level{font-size:13px;color:var(--muted);text-align:right}
+.advice{background:#f7f2f9;border-radius:12px;padding:17px;margin:22px 0 14px}
+.advice p{margin:0}
+.lucky{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lucky>div{border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}
+.lucky small{display:block;color:var(--muted);font-size:12px}
+.lucky strong{display:block;font-size:16px;overflow-wrap:anywhere}
+.swatch{display:inline-block;width:13px;height:13px;border-radius:50%;border:1px solid #6a607340;margin-right:5px;vertical-align:baseline}
+.services{display:grid;gap:11px;margin:24px 0}
+.service{background:var(--paper);border:1px solid #d8c7df;border-radius:12px;color:var(--plum);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:15px 17px;min-height:65px;width:100%;text-align:left;opacity:1}
+.service strong{font-size:15px}
+.soon{font-size:11px;letter-spacing:.025em;color:#725c35;background:#f4ead6;border-radius:5px;padding:4px 8px}
+footer{font-size:12px;text-align:center;color:var(--muted);line-height:1.75}
+@media(max-width:380px){main{width:calc(100% - 22px);padding-top:22px}.rating{grid-template-columns:82px 1fr auto;gap:4px}.rating .ratingstars{font-size:16px;letter-spacing:0}.rating .level{font-size:12px}.lucky{grid-template-columns:1fr}}
+</style>
+</head>
+<body><div style="max-width:850px;margin:12px auto;padding:0 16px;text-align:left"><a href="index.html" style="color:#65447e;font-size:14px;text-decoration:underline">‹ 熊捫気功 総合メニューへ戻る</a></div>
+<main>
+<header>
+<div class="emblem" aria-hidden="true">☾</div>
+<div class="brand">熊捫気功</div>
+<h1>熊捫24時間運勢占い</h1>
+<p>今この瞬間から、あなたのこれからの24時間を占います。</p>
+</header>
+<section class="panel" aria-label="占い入力">
+<form id="fortuneForm">
+<label for="nickname">普段呼ばれている名前・ニックネーム</label>
+<input id="nickname" name="nickname" type="text" required maxlength="40" placeholder="例：くまちゃん" autocomplete="off">
+<p class="note">本名でなくても大丈夫です。</p>
+<fieldset>
+<legend>誕生日（生まれた月と日）</legend>
+<div class="birth">
+<select id="month" aria-label="誕生月" required><option value="">月を選択</option></select>
+<select id="day" aria-label="誕生日" required><option value="">日を選択</option></select>
+</div>
+</fieldset>
+<p class="error" id="error" role="alert" hidden></p>
+<button class="primary" type="submit">24時間の運勢を占う</button>
+<p class="privacy">生まれ年・本名・登録は不要。入力情報は外部に送信しません。</p>
+<p class="note" id="storageMessage" hidden>このブラウザでは結果を保存できないため、ページを閉じると結果が保持されないことがあります。</p>
+</form>
+</section>
+<section id="result" class="panel result" hidden aria-label="占い結果" aria-live="polite">
+<div class="result-top">
+<h2 id="resultName"></h2>
+<div>総合運</div>
+<div id="overall" class="luck"></div>
+<div id="overallStars" class="stars"></div>
+<p id="period" class="period"></p>
+<p id="remaining" class="remaining"></p>
+</div>
+<div class="result-body">
+<h3>あなたの運勢</h3>
+<div id="ratings"></div>
+<div class="advice"><h3>これから24時間のアドバイス</h3><p id="advice"></p></div>
+<div class="lucky">
+<div><small>ラッキーストーン</small><strong id="stone"></strong></div>
+<div><small>ラッキーカラー</small><strong><span class="swatch" id="swatch" aria-hidden="true"></span><span id="color"></span></strong></div>
+</div>
+<p class="note" style="margin-top:15px;font-size:14px">ラッキーカラーのストーンを、これから24時間のお守りとして身につけてみましょう。</p>
+<div class="result-links" style="display:grid;gap:9px;margin-top:12px">
+<a id="guideLink" href="guide/index.html" style="display:block;text-align:center;padding:10px;border:1px solid #cfc3d4;border-radius:9px;color:#513663;font-weight:bold;text-decoration:none">パワーストーン図鑑を見る</a>
+<a href="https://yumonkiko.theshop.jp/" target="_blank" rel="noopener noreferrer" style="display:block;text-align:center;padding:10px;background:#513663;border-radius:9px;color:white;font-weight:bold;text-decoration:none">ラッキーストーンを探す</a>
+</div>
+</div>
+</section>
+<section class="services" aria-label="今後のサービス">
+<button class="service" type="button" disabled><strong>OnLineタロット占い（予約）</strong><span class="soon">Coming Soon</span></button>
+<button class="service" type="button" disabled><strong>熊捫ヒーリング施術（予約）</strong><span class="soon">Coming Soon</span></button>
+</section>
+<footer>熊捫気功ヒーリングツール<br>本コンテンツは娯楽を目的とした独自の占いです。<br>将来の出来事や健康・金銭面の結果を保証するものではありません。</footer>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const MAX_DAYS=[31,29,31,30,31,30,31,31,30,31,30,31];
+const DAY=86400000, PREFIX="yumon-fortune24-v1:";
+const months=$("month"), days=$("day");
+for(let m=1;m<=12;m++) months.add(new Option(m+"月",m));
+function updateDays(){
+  const selected=Number(days.value);
+  const max=MAX_DAYS[Number(months.value)-1]||31;
+  days.replaceChildren(new Option("日を選択",""));
+  for(let d=1;d<=max;d++)days.add(new Option(d+"日",d));
+  if(selected)days.value=String(Math.min(selected,max));
+}
+months.addEventListener("change",updateDays);updateDays();
+const memory=new Map();
+function read(key){
+  try{return localStorage.getItem(key)??memory.get(key)??null;}
+  catch(e){$("storageMessage").hidden=false;return memory.get(key)??null;}
+}
+function save(key,value){
+  memory.set(key,value);
+  try{localStorage.setItem(key,value);}
+  catch(e){$("storageMessage").hidden=false;}
+}
+// Store only an opaque identifier and the first reading time, not the entered name or birthday.
+function hash(s, init=2166136261){
+  let h=init>>>0;
+  for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}
+  return h>>>0;
+}
+function rng(seed){return function(){seed=(seed+0x6D2B79F5)>>>0;let t=seed;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return ((t^t>>>14)>>>0)/4294967296;}}
+const pick=(a,r)=>a[Math.floor(r()*a.length)];
+const names=["仕事運","金運","恋愛運","対人運","健康運"];
+const levels=["","注意","小吉","中吉","吉","大吉"];
+const tips=[
+"急いで答えを出すより、少し立ち止まって考える時間を大切に。いつもの習慣に小さな工夫を加えてみましょう。",
+"身近な人への感謝を言葉にしてみましょう。温かなやり取りが心を明るくしてくれそうです。",
+"やりかけのことを一つ整理してみましょう。小さな達成感が次の意欲につながるかもしれません。",
+"新しい発想を大切にしましょう。普段とは違う視点で物事を眺めると、面白い気づきがあるかもしれません。",
+"自分のペースを大切にしましょう。無理に予定を詰めず、心地よく過ごせるひとときを。",
+"気になっていたことを調べたり、好きなことに時間を使ったりしてみましょう。好奇心を大切に。",
+"丁寧な言葉と落ち着いた行動を意識してみましょう。身近なことから、気持ちよく整えていけそうです。",
+"これまでの頑張りを振り返ってみましょう。自分自身にもねぎらいの言葉をかけてみてください。",
+"今日出会う小さな楽しみを見逃さないように。お気に入りの音楽や景色をゆっくり味わってみましょう。",
+"身の回りを整える時間をつくってみましょう。すっきりした環境で次の一歩を考えてみてください。"
+];
+const stones=[
+["アメジスト","紫","#9469aa"],["ローズクォーツ","淡いピンク","#df9eae"],["水晶","白","#f2f0f0"],["シトリン","金色","#d7ae50"],["オニキス","黒","#292631"],["ラピスラズリ","深い青","#3558a5"],["アベンチュリン","緑","#6d9d7c"],["カーネリアン","オレンジ","#c96d42"],["ムーンストーン","乳白色","#e9e4d7"],["タイガーアイ","ブラウン","#a27947"],["翡翠","薄緑","#8cb99c"],["ガーネット","深紅","#8e3249"]
+];
+const fmt=new Intl.DateTimeFormat("ja-JP",{year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"});
+const stars=n=>"★".repeat(n)+"☆".repeat(5-n);
+let end=0;
+function remaining(){
+ if(!end)return;
+ const ms=end-Date.now();
+ if(ms<=0){$("remaining").textContent="有効期間終了：もう一度占うと新しい結果になります。";return;}
+ const min=Math.ceil(ms/60000);
+ $("remaining").textContent="有効期間：あと "+Math.floor(min/60)+"時間 "+(min%60)+"分";
+}
+function render(nick,start,r){
+ const scores=names.map(()=>pick([1,2,2,3,3,3,4,4,5,5],r));
+ const overall=Math.max(1,Math.min(5,Math.round(scores.reduce((a,b)=>a+b,0)/scores.length)));
+ $("resultName").textContent=nick+" さんの24時間の運勢";
+ $("overall").textContent=levels[overall];
+ $("overallStars").textContent=stars(overall);
+ $("overallStars").setAttribute("aria-label",overall+" / 5");
+ end=start+DAY;
+ $("period").textContent=fmt.format(new Date(start))+" ～ "+fmt.format(new Date(end));
+ $("ratings").replaceChildren();
+ names.forEach((name,i)=>{
+   const row=document.createElement("div");row.className="rating";
+   const a=document.createElement("span");a.textContent=name;
+   const b=document.createElement("span");b.className="ratingstars";b.textContent=stars(scores[i]);b.setAttribute("aria-label",scores[i]+" / 5");
+   const c=document.createElement("span");c.className="level";c.textContent=levels[scores[i]];
+   row.append(a,b,c);$("ratings").append(row);
+ });
+ $("advice").textContent=pick(tips,r);
+ const stone=pick(stones,r);$("stone").textContent=stone[0];$("color").textContent=stone[1];$("swatch").style.backgroundColor=stone[2];
+ const guideIds={"アメジスト":"amethyst","ローズクォーツ":"rose-quartz","水晶":"quartz","シトリン":"citrine","ラピスラズリ":"lapis-lazuli","カーネリアン":"carnelian","ガーネット":"garnet"};
+ $("guideLink").href="guide/index.html"+(guideIds[stone[0]]?"#stone="+guideIds[stone[0]]:"");
+ $("result").hidden=false;remaining();
+ $("result").scrollIntoView({behavior:"smooth",block:"start"});
+}
+$("fortuneForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const nick=$("nickname").value.normalize("NFKC").trim();
+ const m=Number(months.value),d=Number(days.value);
+ if(!nick||m<1||m>12||d<1||d>MAX_DAYS[m-1]){
+   $("error").textContent="ニックネームと誕生日（月・日）を入力してください。";$("error").hidden=false;return;
+ }
+ $("error").hidden=true;
+ const identity=JSON.stringify([nick.toLowerCase(),m,d]);
+ const key=PREFIX+hash(identity).toString(16)+"-"+hash(identity,0x9e3779b9).toString(16);
+ const now=Date.now();
+ let start=Number(read(key));
+ if(!Number.isFinite(start)||start<=0||start>now||now-start>=DAY){start=now;save(key,String(start));}
+ render(nick,start,rng(hash(identity+"|"+start)));
+});
+setInterval(remaining,30000);
+</script>
+</body>
+</html>
