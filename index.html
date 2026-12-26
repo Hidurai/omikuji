@@ -35,6 +35,11 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:0 10px 8px}
 @media(max-width:350px){.item{padding:8px 15px 8px 26px;min-height:66px}.symbol{left:6px;font-size:16px}.menu{gap:6px}.item h2{font-size:12px}.item p{font-size:10px}main{padding:10px 7px 6px}}
 @media(max-height:630px) and (orientation:portrait){header{padding:8px 10px}.stones{margin-top:5px}.gem{width:20px;height:20px}.tagline{font-size:10px}.item{min-height:60px}.soon{margin-top:6px}}
 @media(prefers-reduced-motion:reduce){.item{transition:none}}
+.fortune-heading{font-size:16px;color:var(--purple);text-align:center;margin:10px 0 7px;letter-spacing:.12em;display:flex;align-items:center;gap:10px}.fortune-heading:before,.fortune-heading:after{content:"";height:1px;background:#cfb985;flex:1}
+
+nav[aria-label="熊捫占い"] .item{background:linear-gradient(135deg,#fff3f8 0%,#f9d9e7 55%,#edb5d0 100%);border-color:#dba6bf}
+nav[aria-label="熊捫占い"] .item h2{color:#63304f}
+nav[aria-label="熊捫占い"] .item p{color:#69485e}
 </style>
 </head>
 <body>
@@ -44,11 +49,14 @@ footer{text-align:center;color:var(--muted);font-size:10px;padding:0 10px 8px}
 <a class="item" href="https://yumonkiko.theshop.jp/" target="_blank" rel="noopener noreferrer"><span class="symbol" aria-hidden="true">◇</span><h2>ショップへ行く</h2><p>天然石・アクセサリー・聖麻</p><span class="arrow" aria-hidden="true">›</span></a>
 <a class="item" href="healing.html"><span class="symbol" aria-hidden="true">✧</span><h2>浄化・ヒーリングソフト</h2><p>浄化・ヒーリング</p><span class="arrow" aria-hidden="true">›</span></a>
 <a class="item" href="guide/index.html"><span class="symbol" aria-hidden="true">❖</span><h2>パワーストーン図鑑</h2><p>ストーンの種類と特徴</p><span class="arrow" aria-hidden="true">›</span></a>
-<a class="item" href="kumamon_seimei.html"><span class="symbol" aria-hidden="true">福</span><h2>姓名判断</h2><p>名前の画数占い</p><span class="arrow" aria-hidden="true">›</span></a>
+<a class="item" href="manual/index.html"><span class="symbol" aria-hidden="true">▤</span><h2>取扱説明書</h2><p>ツールと天然石の使い方</p><span class="arrow" aria-hidden="true">›</span></a>
+</nav>
+<h2 class="fortune-heading">熊捫占い</h2>
+<nav class="menu" aria-label="熊捫占い">
+<a class="item" href="kumamon_seimei.html"><span class="symbol" aria-hidden="true">福</span><h2>簡単姓名判断</h2><p>名前の画数占い</p><span class="arrow" aria-hidden="true">›</span></a>
 <a class="item wide" href="fortune24.html"><span class="symbol" aria-hidden="true">☾</span><h2>24時間運勢占い</h2><p>今日の運勢・ラッキーストーン</p><span class="arrow" aria-hidden="true">›</span></a>
 <a class="item wide" href="kumamon_health_tarot.html"><span class="symbol" aria-hidden="true">✦</span><h2>健康タロット占い</h2><p>6枚のカード・今日の指針・天然石</p><span class="arrow" aria-hidden="true">›</span></a>
 <a class="item" href="omikuji.html"><span class="symbol" aria-hidden="true">吉</span><h2>おみくじ</h2><p>今日の運勢</p><span class="arrow" aria-hidden="true">›</span></a>
-<a class="item" href="manual/index.html"><span class="symbol" aria-hidden="true">▤</span><h2>取扱説明書</h2><p>ツールと天然石の使い方</p><span class="arrow" aria-hidden="true">›</span></a>
 </nav>
 <section class="soon"><h2>Coming Soon</h2><p>OnLineタロット占い（予約）</p><p>熊捫ヒーリング施術（予約）</p></section>
 </main>
