@@ -1,39 +1,29 @@
 <!doctype html>
 <html lang="ja">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#443154">
-<title>熊捫占い</title>
+<title>熊捫気功 ヒーリングツール</title>
 <style>
-:root{color-scheme:light;--purple:#483356;--gold:#a17d3e;--ink:#382c40;--muted:#746a7b;--line:#e4d9e8}
-*{box-sizing:border-box}
-body{margin:0;background:#f9f5f9;color:var(--ink);font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.65}
-header{background:linear-gradient(140deg,#2e203b,#594168);color:#fff;text-align:center;padding:55px 16px 44px;border-bottom:3px solid #c4a66b}
-h1{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:clamp(36px,8vw,56px);letter-spacing:.12em;font-weight:500;margin:0}
-rt{font-family:inherit;font-size:.30em;letter-spacing:.1em;color:#eed9a7}
-main{max-width:780px;margin:auto;padding:34px 20px 52px}
-nav{display:grid;gap:15px}
-a{display:flex;align-items:center;gap:18px;padding:25px 24px;background:white;border:1px solid var(--line);border-radius:15px;color:var(--purple);text-decoration:none;box-shadow:0 4px 16px #402a5310;min-height:100px;transition:transform .15s,box-shadow .15s,border-color .15s}
-a:hover{transform:translateY(-2px);box-shadow:0 8px 20px #402a5321;border-color:#c4a66b}
-a:focus-visible{outline:3px solid #956eb2;outline-offset:4px}
-.symbol{flex:none;display:grid;place-items:center;background:#f8f0f6;border:1px solid #e7d8e8;color:#936139;width:58px;height:58px;border-radius:50%;font-size:29px;font-family:serif}
-.name{font-size:clamp(19px,4.4vw,25px);font-weight:600;flex:1;min-width:0}
-.arrow{color:var(--gold);font-size:29px;line-height:1}
-.shop-return{margin-top:28px;display:flex;justify-content:center;min-height:58px;padding:14px 20px;border-radius:12px;background:#a65123;color:white;border-color:#a65123;font-size:18px;font-weight:600}.shop-return:hover{background:#904319;color:white;border-color:#904319}
-@media(max-width:480px){header{padding:45px 12px 35px}main{padding:24px 16px 40px}a{padding:20px 15px;gap:13px;min-height:88px}.symbol{width:48px;height:48px;font-size:25px}}
-@media(prefers-reduced-motion:reduce){a{transition:none}}
+:root{--purple:#483356;--gold:#a17d3e;--ink:#382c40;--muted:#746a7b;--line:#e4d9e8}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#f9f5f9;font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;line-height:1.65}a{color:inherit}header{background:linear-gradient(140deg,#2e203b,#594168);color:#fff;text-align:center;padding:28px 15px 26px}header .brand{color:#eed9a7;font-size:13px;letter-spacing:.17em}h1{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:clamp(32px,7vw,46px);letter-spacing:.12em;font-weight:500;margin:4px 0}.tagline{margin:7px 0 0;color:#eee4f2;font-size:14px}.stones{display:flex;justify-content:center;gap:11px;margin:16px auto 0}.gem{width:56px;height:56px;border-radius:50%;background-image:url('guide/stones.jpg');background-size:500% 300%;border:2px solid #d3b67a;box-shadow:0 1px 14px #1a102d6b}.g1{background-position:0 0;background-color:#8b5caa}.g2{background-position:25% 50%;background-color:#427fb5}.g3{background-position:50% 50%;background-color:#42845e}.g4{background-position:75% 0;background-color:#cf8e4d}.g5{background-position:100% 0;background-color:#ad6683}
+main{max-width:810px;margin:0 auto;padding:25px 17px 36px}.menu{display:grid;grid-template-columns:1fr 1fr;gap:15px}.item{position:relative;display:flex;flex-direction:column;min-width:0;background:white;border:1px solid var(--line);border-radius:16px;padding:19px 19px 52px;text-decoration:none;min-height:167px;box-shadow:0 3px 15px #402a5310;transition:transform .15s,box-shadow .15s}.item:hover{transform:translateY(-2px);box-shadow:0 7px 20px #402a5322}.item:focus-visible,a:focus-visible{outline:3px solid #bda0d0;outline-offset:3px}.symbol{font-size:25px;color:var(--gold);line-height:1.15;margin-bottom:9px;font-family:Georgia,serif}.item h2{font-size:clamp(17px,3.8vw,20px);line-height:1.4;margin:0 0 7px;color:var(--purple)}.item p{font-size:14px;margin:0;color:var(--muted)}.arrow{position:absolute;bottom:16px;right:18px;color:var(--gold);font-size:21px;line-height:1}.wide{grid-column:1/-1;background:linear-gradient(120deg,#fffdf7,#f1e8f7);min-height:123px;border-color:#cfb985;padding-left:22px}.wide .symbol{font-size:24px}.wide h2{font-family:"Yu Mincho",serif;font-size:clamp(20px,4.2vw,25px);color:#50315f}.sub{display:flex;justify-content:center;margin:18px 0 0}.sub a{border-bottom:1px solid var(--gold);text-decoration:none;color:var(--purple);font-size:14px;padding:5px}.soon{margin:25px 0 0;padding:16px 20px;border-top:1px solid #dfd3e0;border-bottom:1px solid #dfd3e0;color:var(--muted)}.soon h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin:0 0 8px}.soon p{font-size:14px;margin:5px 0}footer{text-align:center;color:var(--muted);font-size:12px;padding:0 16px 20px}@media(max-width:580px){.menu{grid-template-columns:1fr;gap:10px}.item{padding:16px 43px 16px 55px;min-height:90px}.symbol{position:absolute;left:17px;top:22px}.arrow{right:18px;top:36px;bottom:auto}.wide{min-height:100px}.stones{gap:9px}.gem{width:49px;height:49px}main{padding-top:17px}}
 </style>
 </head>
 <body>
-<header><h1><ruby>熊捫<rt>ゆうもん</rt></ruby>占い</h1></header>
+<header><div class="brand">ヒーリングツール</div><h1>熊捫気功</h1><p class="tagline">日々の暮らしに、心整うひとときを。</p><div class="stones" aria-hidden="true"><span class="gem g1"></span><span class="gem g2"></span><span class="gem g3"></span><span class="gem g4"></span><span class="gem g5"></span></div></header>
 <main>
-<nav aria-label="占いメニュー">
-<a href="./omikuji.html"><span class="symbol" aria-hidden="true">♡</span><span class="name">恋愛おみくじ</span><span class="arrow" aria-hidden="true">›</span></a>
-<a href="./kumamon_seimei.html"><span class="symbol" aria-hidden="true">福</span><span class="name">簡単姓名判断</span><span class="arrow" aria-hidden="true">›</span></a>
-<a href="./fortune24.html"><span class="symbol" aria-hidden="true">☾</span><span class="name">24時間運勢占い</span><span class="arrow" aria-hidden="true">›</span></a>
+<nav class="menu" aria-label="総合メニュー">
+<a class="item" href="https://yumonkiko.theshop.jp/" target="_blank" rel="noopener noreferrer"><span class="symbol" aria-hidden="true">◇</span><h2>ショップへ行く</h2><p>ヒーリングストーン・ストラップ・ブレスレット・聖麻グッズ</p><span class="arrow" aria-hidden="true">›</span></a>
+<a class="item" href="healing.html"><span class="symbol" aria-hidden="true">✧</span><h2>浄化ソフト・ヒーリングソフト入手</h2><p>ストーンの浄化・邪気祓い・身体ヒーリング</p><span class="arrow" aria-hidden="true">›</span></a>
+<a class="item" href="guide/index.html"><span class="symbol" aria-hidden="true">❖</span><h2>パワーストーン図鑑</h2><p>ストーンの種類と特徴</p><span class="arrow" aria-hidden="true">›</span></a>
+<a class="item" href="kumamon_seimei.html"><span class="symbol" aria-hidden="true">福</span><h2>姓名判断</h2><p>姓名字画数占い</p><span class="arrow" aria-hidden="true">›</span></a>
+<a class="item wide" href="fortune24.html"><span class="symbol" aria-hidden="true">☾</span><h2>熊捫24時間運勢占い</h2><p>誕生日とニックネームから、これから24時間の運勢とラッキーストーンを占います。</p><span class="arrow" aria-hidden="true">›</span></a>
+<a class="item wide" href="kumamon_health_tarot.html"><span class="symbol" aria-hidden="true">✦</span><h2>熊捫健康タロット占い</h2><p>6枚のカードから全体運、健康に関する象徴、今日の指針とおすすめの天然石を読み解きます。</p><span class="arrow" aria-hidden="true">›</span></a>
+<a class="item" href="omikuji.html"><span class="symbol" aria-hidden="true">吉</span><h2>おみくじ</h2><p>今日の運勢を占います。</p><span class="arrow" aria-hidden="true">›</span></a>
 </nav>
-<a class="shop-return" href="https://yumonkiko.theshop.jp/">ショップに戻る</a>
+<div class="sub"><a href="manual/index.html">取扱説明書を見る</a></div>
+<section class="soon"><h2>Coming Soon</h2><p>OnLineタロット占い（予約）</p><p>熊捫ヒーリング施術（予約）</p></section>
 </main>
-</body>
-</html>
+<footer>熊捫気功ヒーリングツール</footer>
+</body></html>
