@@ -23,10 +23,10 @@ h1{font-family:"Yu Mincho","Hiragino Mincho ProN",serif;font-size:clamp(23px,5.5
 .topline{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:10px}
 h2{font-size:17px;font-weight:500;margin:0}
 .count{font-size:12px;color:var(--gold)}
-#surface{position:relative;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at center,#3e3657 0%,#2b253e 52%,#1b1728 100%);min-height:320px}
-canvas{display:block;width:100%;height:320px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+#surface{position:relative;border-radius:12px;overflow:hidden;background:radial-gradient(ellipse at center,#3e3657 0%,#2b253e 52%,#1b1728 100%);min-height:260px}
+canvas{display:block;width:100%;height:260px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
 canvas:active{cursor:grabbing}
-#fan{height:320px;position:relative;display:none;width:100%;user-select:none;-webkit-user-select:none}
+#fan{height:260px;position:relative;display:none;width:100%;user-select:none;-webkit-user-select:none}
 .card{position:absolute;display:block;background:radial-gradient(circle at 50% 42%,#50466d,#2a2544 63%);border:1px solid #d2b67a;border-radius:5px;box-shadow:0 3px 9px #0006;cursor:pointer;padding:0;touch-action:manipulation;transform-origin:center center;transition:opacity .22s,filter .18s;outline-offset:3px}
 .card:focus-visible{outline:2px solid #fff3c9;z-index:40!important}
 @media(hover:hover){.card:hover{filter:brightness(1.32)}}
@@ -34,14 +34,14 @@ canvas:active{cursor:grabbing}
 .card-inner{position:absolute;inset:5px;border:1px solid #c7a66888;border-radius:2px;display:grid;place-items:center;color:#d9c18f;font-size:32px;font-family:serif;pointer-events:none}
 .card-inner::before{content:"";position:absolute;left:50%;top:50%;height:39%;aspect-ratio:1;border:1px solid #ceb177;transform:translate(-50%,-50%) rotate(45deg)}
 .card-inner::after{content:"";position:absolute;left:50%;top:50%;height:50%;aspect-ratio:1;border:1px solid #ceb17777;border-radius:50%;transform:translate(-50%,-50%)}
-#guide{min-height:46px;font-size:14px;line-height:1.6;text-align:center;margin:13px 0;color:var(--cream)}
-.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+#guide{font-size:14px;line-height:1.55;text-align:center;margin:9px 0 0;color:var(--cream)}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:9px;scroll-margin-block:60px}
 button.action{font:inherit;font-size:14px;font-weight:600;cursor:pointer;border:1px solid var(--gold);border-radius:100px;background:var(--gold);color:#251e30;padding:13px 22px;min-height:46px;touch-action:manipulation}
 button.secondary{background:transparent;color:var(--gold)}
 button.action:disabled{opacity:.4;cursor:default}
 #state{margin:12px 0 0;font-size:12px;color:var(--muted);text-align:center}
 footer{font-size:12px;line-height:1.8;color:var(--muted);text-align:center}
-@media(max-width:450px){main{padding:17px 10px 24px}.panel{padding:10px}.slot{font-size:11px}.slot-box{height:76px;width:50px}#surface{min-height:322px}canvas,#fan{height:322px}button.action{padding:12px 18px}}
+@media(max-width:450px){main{padding:17px 10px 24px}.panel{padding:10px}.slot{font-size:11px}.slot-box{height:76px;width:50px}#surface{min-height:220px}canvas,#fan{height:220px}button.action{padding:12px 18px}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 .table-label{text-align:center;font-size:13px;color:var(--gold);margin:3px 0 12px}
 .center-slot{display:flex;justify-content:center;padding:13px 0;margin:11px 0;border-top:1px solid #75613f55;border-bottom:1px solid #75613f55}
@@ -133,7 +133,7 @@ footer a{color:#e4c990}
 </head>
 <body>
 <main>
-<header><div class="brand">熊捫気功</div><h1>健康タロット占い</h1><p class="subtitle">大アルカナ・補助カード・小アルカナの6枚を選ぶ</p><p class="subtitle" style="margin-top:6px">配置図修正版 v7・補助カード23枚</p></header>
+<header><div class="brand">熊捫気功</div><h1>健康タロット占い</h1><p class="subtitle">大アルカナ・補助カード・小アルカナの6枚を選ぶ</p><p class="subtitle" style="margin-top:6px">スマホ操作改善版 v8・補助カード23枚</p></header>
 <section class="panel" aria-label="選んだカード"><h2 class="table-label">大アルカナ</h2>
 <div class="slots">
 <div class="slot"><div class="slot-box major" id="slot0"><span>1</span></div><span>全体運</span></div>
@@ -149,8 +149,8 @@ footer a{color:#e4c990}
 <section class="panel">
 <div class="topline"><h2 id="phase">カードを混ぜる</h2><div class="count" id="count">大アルカナ 22枚</div></div>
 <div id="surface"><canvas id="canvas" aria-label="指でカードを混ぜるエリア"></canvas><div id="fan" role="group" aria-label="選択できるカード"></div></div>
-<p id="guide" aria-live="polite">心を落ち着け、指やマウスで自由にカードを混ぜてください。</p>
 <div class="actions"><button class="action" id="gather">カードをまとめる</button><button class="action" id="next" hidden>次へ進む</button><button class="action" id="reveal" hidden>6枚のカードをめくる</button><button class="action secondary" id="reset">最初から</button></div>
+<p id="guide" aria-live="polite">心を落ち着け、指やマウスで自由にカードを混ぜてください。</p>
 <p id="state">この場所では指でカードを動かせます。画面の他の場所ではスクロールできます。</p>
 </section>
 <section class="panel" id="results" hidden aria-label="カードの意味"><h2 class="result-heading">選んだカードとそれぞれの意味</h2><div id="reading"></div></section>
@@ -200,7 +200,7 @@ function shuffle(arr){for(let i=arr.length-1;i>0;i--){let j=Math.floor(random()*
 function size(){const oldW=w,oldH=h;w=surface.clientWidth;h=surface.clientHeight||320;if(w<=0)return;let d=Math.min(window.devicePixelRatio||1,3);cv.width=Math.round(w*d);cv.height=Math.round(h*d);ctx.setTransform(d,0,0,d,0,0);if(oldW&&oldH){for(let c of mixCards){c.x=c.x*w/oldW;c.y=c.y*h/oldH}}if(mode==="fan")layoutFan()}
 function startDeck(){surface.style.minHeight="";
  const st=stages[stage];mode="mix";pointer=null;last=null;budget=0;
- fan.style.display="none";fan.style.height="320px";cv.style.display="block";fan.replaceChildren();
+ fan.style.display="none";fan.style.height="";cv.style.display="block";fan.replaceChildren();
  gather.disabled=false;gather.style.display="";next.hidden=true;
  phase.textContent=st.name+"を混ぜる";count.textContent=stage===0?"シャッフル演出 56枚":st.name+" "+st.n+"枚";
  guide.textContent=stage===0?"心を落ち着けてカードを混ぜてください。実際に選ぶのは大アルカナ22枚から3枚です。":"心を落ち着け、指やマウスで自由にカードを混ぜてください。";
@@ -237,19 +237,24 @@ if(window.PointerEvent){cv.addEventListener("pointerdown",e=>{if(pointer!==null|
 else{cv.addEventListener("touchstart",e=>{if(pointer!==null)return;const t=e.changedTouches[0],p=point(t);begin(t.identifier,p.x,p.y);e.preventDefault()},{passive:false});cv.addEventListener("touchmove",e=>{for(const t of e.changedTouches){if(pointer===t.identifier){const p=point(t);move(t.identifier,p.x,p.y);e.preventDefault()}}},{passive:false});for(let event of ["touchend","touchcancel"])cv.addEventListener(event,e=>{for(const t of e.changedTouches)end(t.identifier)});cv.addEventListener("mousedown",e=>{let p=point(e);begin("mouse",p.x,p.y)});window.addEventListener("mousemove",e=>{let p=point(e);move("mouse",p.x,p.y)});window.addEventListener("mouseup",()=>end("mouse"))}
 function layoutFan(){
  const mobile=w<570, n=cards.length, maxPer=mobile?11:24,rows=Math.ceil(n/maxPer),base=Math.floor(n/rows),extra=n%rows;
- const cw=(mobile?Math.min(70,w*.22):80)*stages[stage].scale,ch=cw*1.52,arc=mobile?.78:1.0,radius=(w/2-cw*.69-5)/Math.sin(arc);
- const pitch=mobile?125:140;
- fan.style.height=Math.max(320,rows*pitch+25)+"px";
- let offset=0;
+ const cw=(mobile?Math.min(70,w*.22):80)*stages[stage].scale,ch=cw*1.52,arc=mobile?.78:1.0,radius=(w/2-cw*.93-5)/Math.sin(arc);
+ const pitch=mobile?Math.max(60,ch*.66):Math.max(76,ch*.67);
+ let offset=0,bottom=0;
+ surface.style.minHeight="0";
  for(let row=0;row<rows;row++){
   const per=base+(row<extra?1:0);
   for(let idx=0;idx<per;idx++){
    const i=offset+idx,el=fan.children[i];if(!el)continue;
-   const a=per===1?0:-arc+2*arc*idx/(per-1),centerY=57+row*pitch;
+   const a=per===1?0:-arc+2*arc*idx/(per-1),centerY=ch/2+10+row*pitch;
    el.style.width=cw+"px";el.style.height=ch+"px";el.style.left=(w/2+Math.sin(a)*radius-cw/2)+"px";
-   el.style.top=(centerY+(1-Math.cos(a))*Math.min(radius*.65,120)-ch/2+15)+"px";el.style.transform="rotate("+a+"rad)";el.style.zIndex=String(i+1);
+   const y=centerY+(1-Math.cos(a))*Math.min(radius*.65,120);
+   const halfHeight=(Math.abs(Math.sin(a))*cw+Math.abs(Math.cos(a))*ch)/2;
+   el.style.top=(y-ch/2)+"px";el.style.transform="rotate("+a+"rad)";el.style.zIndex=String(i+1);
+   bottom=Math.max(bottom,y+halfHeight);
   }offset+=per;
  }
+ const height=Math.ceil(bottom+10);
+ if(fan.style.height!==height+"px")fan.style.height=height+"px";
 }
 function gatherCards(){if(mode!=="mix")return;const st=stages[stage];mode="fan";pointer=null;last=null;if(raf){cancelAnimationFrame(raf);raf=0}cv.style.display="none";fan.style.display="block";gather.disabled=true;phase.textContent=st.name+"を選ぶ";guide.textContent="直感で"+st.take+"枚のカードを選んでください。";state.textContent="カードの見えている部分をタップすると選べます。";for(let i=0;i<cards.length;i++){let el=document.createElement("button");el.type="button";el.className="card "+st.kind;el.setAttribute("aria-label","裏向きのカード "+(i+1));el.innerHTML='<span class="card-inner" aria-hidden="true">'+st.mark+'</span>';el.addEventListener("click",()=>select(i,el));fan.appendChild(el)}layoutFan();count.textContent="残り "+st.n+"枚"}
 function select(i,el){
@@ -269,6 +274,7 @@ function select(i,el){
    state.textContent="あなたの直感で選んだ6枚です。";next.hidden=true;
   }
   fan.style.display="none";cv.style.display="none";surface.style.minHeight="0";
+   requestAnimationFrame(()=>{if(mode==="complete"){const button=stage<stages.length-1?next:reveal;const rect=button.getBoundingClientRect();const viewport=window.visualViewport;const top=viewport?viewport.offsetTop:0;const bottom=top+(viewport?viewport.height:window.innerHeight);if(rect.top<top+12||rect.bottom>bottom-80)button.closest(".actions").scrollIntoView({block:"nearest",behavior:"auto"});}});
  }else guide.textContent=picked.length+"枚目を置きました。続けて"+(picked.length+1)+"枚目を選んでください。";
 }
 
