@@ -225,7 +225,14 @@ main>section.panel[aria-label="選んだカード"]{padding-top:10px;padding-bot
 }
 @media(max-width:350px){#stoneResults .stone{grid-template-columns:100px minmax(0,1fr)}#stoneResults .stone-head h3{font-size:14px}}
 
-#stoneResults .stone-reason{min-height:0;flex:0}
+/* V3 layout correction: paragraphs use normal document flow.
+   No zero-height flex items: text always determines each section's height. */
+#stoneResults .stone-details{display:block;flex:0 0 auto;min-width:0;height:auto;overflow:visible}
+#stoneResults .stone-details > *{display:block;position:static;height:auto;min-height:0;max-height:none;flex:none;margin:0 0 14px;overflow:visible;overflow-wrap:anywhere;word-break:normal}
+#stoneResults .stone-details > :last-child{margin-bottom:0}
+#stoneResults .stone-reason,#stoneResults .stone-amulet,#stoneResults .stone-character{height:auto;min-height:0;flex:none}
+#stoneResults .stone-details h4{display:block;position:static;line-height:1.55;margin:0 0 7px;padding:0 0 5px}
+#stoneResults .stone-details p{height:auto;max-height:none;position:static;white-space:normal;overflow-wrap:anywhere}
 #stoneResults .stone-amulet p{font-size:14px;line-height:1.65;margin:0;font-weight:600;color:#f7dfab}
 #stoneResults .stone-money{margin:0 0 6px;font-size:13px;line-height:1.55;color:var(--ink)}
 #stoneResults .stone-money-feature{font-size:12px;line-height:1.55;color:var(--muted);margin:5px 0 9px}
