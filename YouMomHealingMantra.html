@@ -60,7 +60,7 @@ noscript{display:block;color:#ffdfad;font-size:14px}
 (function(){
 'use strict';
 const media=document.getElementById('mantra'), kuji=document.getElementById('kuji'), play=document.getElementById('play'),end=document.getElementById('end'),errorMessage=document.getElementById('errorMessage'),orbit=document.querySelector('.orbit'),aura=document.querySelector('.aura'),waves=Array.from(document.querySelectorAll('.wave'));
-const seq=Array.from('臨兵闘者皆陣列在前'), cycle=5, repetitions=10, tail=1;
+const seq=Array.from('臨兵闘者皆陣列在前'),largeStart=40,largeEnd=49,largeRounds=3;
 const reduceMotion=typeof matchMedia==='function'?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
 
 // Source: the 24 photo-derived transparent PNGs; do not regenerate or reorder.
@@ -74,10 +74,8 @@ bonjiImages.forEach(function(src){
  item.appendChild(ink);bonjiTrack.appendChild(item);
 });
 function renderBonji(t,d){
- // Keep the original nine-character timing, including all seven small rounds
- // and the final three large rounds. Only the new ribbon disappears for large kuji.
- const largeBegin=Number.isFinite(d)?Math.max(0,d-tail-cycle*repetitions)+cycle*7:0;
- const visible=Number.isFinite(d)&&t<largeBegin&&!media.ended&&(t>0.005||!media.paused);
+ // The gold bonji ribbon ends exactly when the large kuji begins at 40 seconds.
+ const visible=Number.isFinite(d)&&t<largeStart&&!media.ended&&(t>0.005||!media.paused);
  bonjiFlow.classList.toggle('visible',visible);
  if(!visible)return;
  const width=bonjiFlow.clientWidth,trackWidth=bonjiTrack.scrollWidth;
@@ -89,12 +87,10 @@ function renderBonji(t,d){
  bonjiTrack.style.transform='translate3d('+x+'px,0,0)';
 }
 function getFrame(t,d){
- if(!Number.isFinite(d))return null;
- const begin=Math.max(0,d-tail-cycle*repetitions);
- const elapsed=t-begin;
- if(elapsed<0||elapsed>=cycle*repetitions)return null;
- const n=elapsed/(cycle/seq.length);
- const i=Math.floor(n+1e-9),phase=Math.max(0,n-i);
+ if(!Number.isFinite(d)||t<largeStart||t>=largeEnd)return null;
+ const count=seq.length*largeRounds;
+ const n=(t-largeStart)*count/(largeEnd-largeStart);
+ const i=Math.min(count-1,Math.floor(n+1e-9)),phase=Math.max(0,Math.min(1,n-i));
  return {character:seq[i%seq.length],phase:phase,round:Math.floor(i/seq.length)+1};
 }
 function render(){
@@ -106,9 +102,9 @@ function render(){
  renderBonji(t,d);
  if(!f){kuji.style.opacity='0';kuji.textContent='';}
  else{
-  kuji.classList.toggle('small',f.round<=7);
+  kuji.classList.toggle('small',false);
   if(kuji.textContent!==f.character)kuji.textContent=f.character;
-  kuji.style.opacity=String(f.round<=7?0:(reduceMotion.matches?1:Math.max(0,Math.min(1,f.phase/.07,(1-f.phase)/.15))));
+  kuji.style.opacity=String(reduceMotion.matches?1:Math.max(0,Math.min(1,f.phase/.07,(1-f.phase)/.15)));
  }
 }
 let animationId=0;
